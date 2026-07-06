@@ -1,0 +1,59 @@
+/* Small extras Tailwind utility classes can't express cleanly */
+
+.day-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  color: #4A3B4F;
+  transition: transform 0.15s ease;
+}
+.day-cell:hover { transform: scale(1.08); }
+
+.day-cell.is-today {
+  outline: 2px solid #E0729D;
+  outline-offset: 2px;
+}
+
+.day-cell.period-past {
+  background-color: #E0729D;
+  color: white;
+}
+
+.day-cell.period-predicted {
+  border: 2px dashed #F2A6C4;
+  color: #C85A85;
+}
+
+.day-cell.fertile-window {
+  background-color: #D8C8F5;
+  color: #4A3B4F;
+}
+
+.day-cell.ovulation {
+  background-color: #8FB8DE;
+  color: white;
+}
+
+.day-cell .symptom-dot {
+  position: absolute;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #C85A85;
+}
+
+.day-cell.empty { visibility: hidden; cursor: default; }
+.day-cell.empty:hover { transform: none; }
+
+.flow-btn.selected, .mood-btn.selected, .symptom-btn.selected {
+  background-color: #E0729D;
+  color: white;
+  border-color: #E0729D;
+}

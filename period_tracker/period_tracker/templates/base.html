@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Bloom & Cycle{% endblock %}</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          blush:    { 50: '#FFF9FB', 100: '#FDEEF3', 200: '#FBD9E6' },
+          rose:     { 400: '#F2A6C4', 500: '#E0729D', 600: '#C85A85' },
+          lavender: { 100: '#F1ECFB', 300: '#D8C8F5', 500: '#B39DE0', 600: '#9B7FD1' },
+          plum:     { 700: '#4A3B4F', 900: '#2E2333' },
+          skyfert:  { 300: '#BEE0F2', 500: '#8FB8DE' },
+          mint:     { 300: '#C9ECE0' },
+        },
+        fontFamily: {
+          display: ['"Poppins"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif'],
+        },
+        borderRadius: { '2xl': '1.25rem', '3xl': '1.75rem' },
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-blush-50 text-plum-900 font-body min-h-screen flex flex-col">
+
+{% if current_user.is_authenticated %}
+<!-- ============ TOP BAR (desktop) / HEADER (mobile) ============ -->
+<header class="sticky top-0 z-30 bg-blush-50/90 backdrop-blur border-b border-blush-200">
+  <div class="max-w-5xl mx-auto flex items-center justify-between px-4 py-3">
+    <a href="{{ url_for('dashboard') }}" class="font-display font-700 text-lg text-rose-600 flex items-center gap-2">
+      <span aria-hidden="true">🌸</span> Bloom & Cycle
+    </a>
+    <nav class="hidden sm:flex items-center gap-6 text-sm font-medium">
+      <a href="{{ url_for('dashboard') }}" class="hover:text-rose-500 transition-colors">Dashboard</a>
+      <a href="{{ url_for('calendar_view') }}" class="hover:text-rose-500 transition-colors">Calendar</a>
+      <a href="{{ url_for('logout') }}" class="text-plum-700/60 hover:text-rose-500 transition-colors">Log out</a>
+    </nav>
+  </div>
+</header>
+{% endif %}
+
+<main class="flex-1 w-full">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="max-w-5xl mx-auto px-4 pt-4 space-y-2">
+        {% for category, message in messages %}
+          <div class="rounded-xl px-4 py-3 text-sm {{ 'bg-rose-100 text-rose-600' if category=='error' else 'bg-mint-300/50 text-plum-900' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+{% if current_user.is_authenticated %}
+<!-- ============ BOTTOM NAV (mobile only) ============ -->
+<nav class="sm:hidden sticky bottom-0 z-30 bg-white border-t border-blush-200 flex justify-around py-2">
+  <a href="{{ url_for('dashboard') }}" class="flex flex-col items-center text-xs text-plum-700/70 hover:text-rose-500">
+    <span class="text-xl">🏠</span> Home
+  </a>
+  <a href="{{ url_for('calendar_view') }}" class="flex flex-col items-center text-xs text-plum-700/70 hover:text-rose-500">
+    <span class="text-xl">📅</span> Calendar
+  </a>
+  <a href="{{ url_for('logout') }}" class="flex flex-col items-center text-xs text-plum-700/70 hover:text-rose-500">
+    <span class="text-xl">🚪</span> Log out
+  </a>
+</nav>
+{% endif %}
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

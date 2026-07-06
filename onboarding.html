@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Set up your cycle{% endblock %}
+{% block content %}
+<div class="min-h-[85vh] flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-white rounded-3xl shadow-sm shadow-rose-100 p-8">
+    <div class="text-center mb-6">
+      <div class="text-3xl mb-2">📅</div>
+      <h1 class="font-display font-600 text-2xl text-plum-900">Let's set up your cycle</h1>
+      <p class="text-sm text-plum-700/60 mt-1">Two numbers is all it takes to start predicting.</p>
+    </div>
+
+    <form method="POST" class="space-y-5">
+      <div>
+        <label class="text-sm font-medium text-plum-700">First day of your last period</label>
+        <input type="date" name="last_period_date" required max="{{ '' }}"
+          class="mt-1 w-full rounded-2xl border border-blush-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+      </div>
+
+      <div>
+        <label class="text-sm font-medium text-plum-700">Average cycle length (days)</label>
+        <input type="number" name="cycle_length" value="28" min="18" max="45" required
+          class="mt-1 w-full rounded-2xl border border-blush-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+        <p class="text-xs text-plum-700/50 mt-1">Not sure? 28 is a solid average starting point.</p>
+      </div>
+
+      <div>
+        <label class="text-sm font-medium text-plum-700">Average period length (days)</label>
+        <input type="number" name="period_length" value="5" min="2" max="10" required
+          class="mt-1 w-full rounded-2xl border border-blush-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+      </div>
+
+      <button type="submit"
+        class="w-full bg-rose-500 hover:bg-rose-600 transition-colors text-white font-medium rounded-2xl py-3 text-sm">
+        Start tracking
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
